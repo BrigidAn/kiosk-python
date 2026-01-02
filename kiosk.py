@@ -9,7 +9,7 @@ is_admin = False
 cart = {}
 products = []
 
-# ------------------ DATA ------------------
+#DATA 
 def load_products():
     if not os.path.exists(PRODUCT_FILE):
         default_products = [
