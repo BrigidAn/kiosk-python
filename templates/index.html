@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <img src="https://images.pexels.com/photos/374885/pexels-photo-374885.jpeg" class="banner-image" alt="Coffee Banner">
+    <div class="hero-text">
+        <h1>☕ Fresh Coffee Every Morning</h1>
+        <p>Your perfect cup is just a click away</p>
+        <a href="#products" class="cta-button">Start Your Order</a>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section id="products" class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <img src="{{ product.image_url or url_for('static', filename='images/placeholder.png') }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <p class="price">R {{ product.price }}</p>
+        <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="add-btn">Add to Cart</a>
+    </div>
+    {% endfor %}
+</section>
+
+<!-- Floating Cart Sidebar -->
+<div id="cart-sidebar" class="cart-sidebar">
+    <h2>Your Cart <span class="cart-badge">{{ total_items }}</span></h2>
+    {% if cart %}
+        <ul>
+        {% for item in cart.values() %}
+            <li>
+                <strong>{{ item.product.name }}</strong> - R {{ item.product.price }} x {{ item.qty }}
+                <a href="{{ url_for('increase_qty', product_id=item.product.id) }}">+</a>
+                <a href="{{ url_for('decrease_qty', product_id=item.product.id) }}">−</a>
+            </li>
+        {% endfor %}
+        </ul>
+        <p class="total"><strong>Total: R {{ total }}</strong></p>
+        <a href="{{ url_for('checkout') }}" class="checkout-btn">Checkout</a>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+    <button id="close-cart" class="close-btn">×</button>
+</div>
+
+<!-- Floating Cart Button -->
+<button id="cart-toggle" class="cart-toggle-btn">🛒 Cart ({{ total_items }})</button>
+
+<!-- JS to toggle cart -->
+<script>
+document.getElementById('cart-toggle').addEventListener('click', () => {
+    document.getElementById('cart-sidebar').classList.toggle('open');
+});
+document.getElementById('close-cart').addEventListener('click', () => {
+    document.getElementById('cart-sidebar').classList.remove('open');
+});
+</script>
+
+{% endblock %}

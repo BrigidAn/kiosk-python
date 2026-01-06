@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee Deluxe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">☕ Coffee Deluxe</div>
+        <nav>
+            <a href="#products">Menu</a>
+            {% if user_level == 'superUser' %}
+            <a href="{{ url_for('admin_panel') }}">Admin</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        &copy; 2026 Coffee Deluxe
+         <a href="{{ url_for('login') }}" class="admin-link">Admin</a>
+    </footer>
+</body>
+</html>
