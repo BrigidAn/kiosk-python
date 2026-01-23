@@ -24,7 +24,7 @@ if not os.path.exists(UPLOAD_FOLDER):
 cloudinary.config(
     cloud_name="dbo3ss6fc",
     api_key="753553744881121",
-    api_secret="VDsDEOmwOsUrXnhFcjIdzCr5pV8",
+    # add the api secret here
     secure=True
 )
 
