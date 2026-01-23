@@ -1,10 +1,18 @@
 from data.db import get_connection
 from state import ProductItem
 
-def get_products() -> list[ProductItem]:
+def get_products(page: int = 1, per_page: int = 6) -> tuple[list[ProductItem], int]:
+    """Fetch products with pagination"""
     conn = get_connection()
     cursor = conn.cursor()
-    cursor.execute("SELECT Id, Name, Price, Description, Stock, ImageUrl FROM Products")
+    offset = (page - 1) * per_page
+    cursor.execute(f"""
+        SELECT Id, Name, Price, Description, Stock, ImageUrl 
+        FROM Products
+        ORDER BY Id DESC
+        OFFSET {offset} ROWS
+        FETCH NEXT {per_page} ROWS ONLY
+    """)
     products = [
         ProductItem(
             id=row.Id,
@@ -16,8 +24,13 @@ def get_products() -> list[ProductItem]:
         )
         for row in cursor.fetchall()
     ]
+
+    cursor.execute("SELECT COUNT(*) FROM Products")
+    total = cursor.fetchone()[0]
+
     conn.close()
-    return products
+    return products, total
+
 
 def add_product(name, price, description, stock, image_url):
     conn = get_connection()
@@ -29,30 +42,34 @@ def add_product(name, price, description, stock, image_url):
     conn.commit()
     conn.close()
 
+
 def update_product(product_id, name, price, description, stock, image_url):
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
         "UPDATE Products SET Name=?, Price=?, Description=?, Stock=?, ImageUrl=? WHERE Id=?",
-        (name, price, description, stock, image_url, pid)
+        (name, price, description, stock, image_url, product_id)
     )
     conn.commit()
     conn.close()
 
+
 def delete_product(product_id):
     conn = get_connection()
     cursor = conn.cursor()
-    cursor.execute("DELETE FROM Products WHERE Id=?", (pid,))
+    cursor.execute("DELETE FROM Products WHERE Id=?", (product_id,))
     conn.commit()
     conn.close()
+
 
 def sell_product(product_id, qty):
     conn = get_connection()
     cursor = conn.cursor()
-    cursor.execute("INSERT INTO Sales (ProductId, Quantity) VALUES (?, ?)", (pid, qty))
-    cursor.execute("UPDATE Products SET Stock = Stock - ? WHERE Id = ?", (qty, pid))
+    cursor.execute("INSERT INTO Sales (ProductId, Quantity) VALUES (?, ?)", (product_id, qty))
+    cursor.execute("UPDATE Products SET Stock = Stock - ? WHERE Id = ?", (qty, product_id))
     conn.commit()
     conn.close()
+
 
 def products_sold_per_month():
     conn = get_connection()
@@ -68,6 +85,7 @@ def products_sold_per_month():
     conn.close()
     return data
 
+
 def stock_report():
     conn = get_connection()
     cursor = conn.cursor()
@@ -76,12 +94,14 @@ def stock_report():
     conn.close()
     return data
 
+
 def update_stock(product_id, qty_sold):
+    """Decrease stock by qty_sold"""
     with get_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""
-            UPDATE products
-            SET stock = stock - ?
-            WHERE id = ?
-        """, qty_sold, product_id)
+            UPDATE Products
+            SET Stock = Stock - ?
+            WHERE Id = ?
+        """, (qty_sold, product_id))
         conn.commit()

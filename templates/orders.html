@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="orders-section">
+    <h1>🛒 Your Order History</h1>
+
+    <a href="{{ url_for('index') }}" class="back-btn">← Back to Home</a>
+
+    {% if not orders %}
+        <p class="no-orders">You have no past orders.</p>
+    {% else %}
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <strong>Order #{{ order.id }}</strong>
+                <span class="order-date">{{ order.date }}</span>
+            </div>
+
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.order_items %}
+                    <tr>
+                        <td>{{ item.ProductName }}</td>
+                        <td>{{ item.Quantity }}</td>
+                        <td>R{{ item.Price }}</td>
+                        <td>R{{ (item.Quantity * item.Price)|round(2) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="order-total">
+                <strong>Total: R{{ order.total|round(2) }}</strong>
+            </div>
+        </div>
+        {% endfor %}
+    {% endif %}
+</section>
+
+{% endblock %}

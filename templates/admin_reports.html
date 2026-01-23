@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>📊 Admin Reports</h1>
+
+<a href="{{ url_for('admin_panel') }}" class="admin-link">← Back to Dashboard</a>
+
+<!-- SALES CHART -->
+<section class="report-section">
+    <h2>Total Sales Chart</h
+    {% if monthly_sales %}
+    <canvas id="salesChart" width="400" height="200"></canvas>
+    {% else %}
+        <p>No sales recorded yet.</p>
+    {% endif %}
+</section>
+
+<!-- SALES REPORT -->
+<section class="report-section">
+    <h2>Monthly Sales Table</h2>
+    {% if monthly_sales %}
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Total Sold</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in monthly_sales %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.total_sold }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</section>
+
+<!-- STOCK REPORT -->
+<section class="report-section">
+    <h2>Current Stock</h2>
+    {% if stock %}
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in stock %}
+            <tr class="{% if item.stock < 5 %}low-stock{% endif %}">
+                <td>{{ item.name }}</td>
+                <td>
+                    {{ item.stock }}
+                    {% if item.stock < 5 %}
+                        ⚠ Low Stock
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</section>
+
+<style>
+.admin-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #444;
+    text-decoration: none;
+    font-weight: bold;
+}
+.admin-link:hover {
+    text-decoration: underline;
+}
+
+.report-section {
+    margin-bottom: 40px;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.report-table th,
+.report-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.low-stock {
+    background: #fff3cd;
+}
+</style>
+
+{% endblock %}
