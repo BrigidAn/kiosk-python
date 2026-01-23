@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee Deluxe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">☕ Coffee Deluxe</div>
+        <nav>
+            {% if user_level != 'admin' %}
+                <a href="{{ url_for('index') }}">Menu</a>
+            {% endif %}
+            {% if user_level == 'admin' %}
+                <a href="{{ url_for('admin_panel') }}">Admin</a>
+            {% endif %}
+            {% if user_level %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+            {% if user_level %}
+                 <a href="{{ url_for('orders') }}">My Orders</a>
+            {% endif %}
+        </nav>
+    </header>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<script>
+  // Auto-hide flash messages after 4 seconds
+  window.addEventListener('DOMContentLoaded', () => {
+    const flashContainer = document.getElementById('flash-messages');
+    if (flashContainer) {
+      setTimeout(() => {
+        flashContainer.style.opacity = '0';
+        flashContainer.style.transition = 'opacity 0.5s ease-out';
+        setTimeout(() => flashContainer.remove(), 500);
+      }, 4000); // 4000ms = 4 seconds
+    }
+  });
+</script>
+    <!-- Wrap main content in a <main> so footer stays at bottom -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        &copy; 2026 Coffee Deluxe
+    </footer>
+</body>
+</html>

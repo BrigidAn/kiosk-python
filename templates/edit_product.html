@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="admin-title">✏ Edit Product</h1>
+
+<form method="POST" enctype="multipart/form-data" class="admin-form">
+    <label>Name</label>
+    <input type="text" name="name" value="{{ product.name }}" required>
+
+    <label>Price</label>
+    <input type="number" name="price" step="0.01" value="{{ product.price }}" required>
+
+    <label>Stock</label>
+    <input type="number" name="stock" value="{{ product.stock }}" required>
+
+    <label>Description</label>
+    <textarea name="description">{{ product.description }}</textarea>
+
+    <label>Change Image (optional)</label>
+    <input type="file" name="image">
+
+    {% if product.imageurl %}
+        <p>Current Image:</p>
+        <img src="{{ product.imageurl }}" width="120">
+    {% endif %}
+
+    <div style="margin-top: 15px;">
+        <button type="submit">💾 Save Changes</button>
+        <a href="{{ url_for('admin_panel') }}">Cancel</a>
+    </div>
+</form>
+
+<style>
+.admin-form {
+    max-width: 400px;
+}
+.admin-form input,
+.admin-form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+</style>
+
+{% endblock %}

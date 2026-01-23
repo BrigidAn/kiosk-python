@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="cart-sidebar">
+    <h2>Your Cart</h2>
+    {% if cart %}
+        <ul>
+        {% for item in cart.values() %}
+            <li>
+                <strong>{{ item.product.name }}</strong> - R {{ item.product.price }} x {{ item.qty }}
+                <a href="{{ url_for('increase_qty', product_id=item.product.id) }}">+</a>
+                <a href="{{ url_for('decrease_qty', product_id=item.product.id) }}">−</a>
+            </li>
+        {% endfor %}
+        </ul>
+        <p><strong>Total: R {{ total }}</strong></p>
+        <a href="{{ url_for('checkout') }}" class="checkout-btn">Checkout</a>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+    <a href="{{ url_for('index') }}" class="close-btn">Close</a>
+</div>
+
+{% endblock %}
