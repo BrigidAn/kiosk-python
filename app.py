@@ -24,7 +24,7 @@ if not os.path.exists(UPLOAD_FOLDER):
 cloudinary.config(
     cloud_name="dbo3ss6fc",
     api_key="753553744881121",
-    # add the api secret here
+    api_secret = "demo",
     secure=True
 )
 
@@ -456,9 +456,59 @@ def delete_product(product_id):
 @app.route('/admin/reports')
 @admin_required
 def admin_reports():
-    monthly_sales = products_sold_report()
-    stock = total_stock_report()
-    return render_template('admin_reports.html', monthly_sales=monthly_sales, stock=stock)
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # ---------------- DAILY SALES ----------------
+    cursor.execute("""
+        SELECT CAST(O.OrderDate AS DATE) AS sale_date, 
+               SUM(OI.Quantity) AS total_sold,
+               SUM(OI.Quantity * OI.Price) AS revenue
+        FROM Orders O
+        JOIN OrderItems OI ON O.Id = OI.OrderId
+        GROUP BY CAST(O.OrderDate AS DATE)
+        ORDER BY sale_date
+    """)
+    daily_sales = [
+        {
+            'date': row.sale_date.strftime('%Y-%m-%d'),
+            'total_sold': row.total_sold or 0,
+            'revenue': float(row.revenue or 0)
+        }
+        for row in cursor.fetchall()
+    ]
+
+    # ---------------- MONTHLY SALES ----------------
+    cursor.execute("""
+        SELECT P.Name,
+               SUM(S.Quantity) AS total_sold,
+               SUM(S.Quantity * P.Price) AS revenue
+        FROM Sales S
+        JOIN Products P ON S.product_id = P.Id
+        GROUP BY P.Name
+        ORDER BY P.Name
+    """)
+    monthly_sales = [
+        {
+            'name': row.Name,
+            'total_sold': row.total_sold or 0,
+            'revenue': float(row.revenue or 0)
+        }
+        for row in cursor.fetchall()
+    ]
+
+    # ---------------- CURRENT STOCK ----------------
+    cursor.execute("SELECT Name, Stock FROM Products")
+    stock = [{'name': row.Name, 'stock': row.Stock} for row in cursor.fetchall()]
+
+    conn.close()
+
+    return render_template(
+        'admin_reports.html',
+        daily_sales=daily_sales,
+        monthly_sales=monthly_sales,
+        stock=stock
+    )
 
 
 # ---------------- RUN ----------------
