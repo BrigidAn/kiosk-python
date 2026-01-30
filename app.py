@@ -8,6 +8,20 @@ from math import ceil
 import cloudinary
 import cloudinary.uploader
 import cloudinary.api
+import sys
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+app = Flask(
+    __name__,
+    template_folder=resource_path('templates'),
+    static_folder=resource_path('static')
+)
 
 # ---------------- CONFIG ----------------
 UPLOAD_FOLDER = 'static/uploads'
