@@ -10,6 +10,8 @@ import cloudinary.uploader
 import cloudinary.api
 import sys
 
+#for PyInstaller resource path handling
+
 def resource_path(relative_path):
     try:
         base_path = sys._MEIPASS
