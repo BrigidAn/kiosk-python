@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Deluxe | Fresh Coffee, Ordered in Seconds</title>
+  <meta name="description" content="Coffee Deluxe is a self-service coffee kiosk. Browse the menu, build your order and skip the queue.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="index.html" class="logo">☕ Coffee <span>Deluxe</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">Self-service coffee kiosk</span>
+          <h1>Fresh coffee, <em>ordered in seconds.</em></h1>
+          <p>Browse the menu, tap to add, and pick up your perfect cup. No queue, no waiting.</p>
+          <div class="hero-actions">
+            <a href="menu.html" class="btn btn-primary">Start Your Order</a>
+            <a href="about.html" class="btn btn-outline">How It Works</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="images/coffee-cup.png" alt="A glass mug of fresh espresso with crema">
+          <div class="badge-float">⭐ 4.9 rating <small>from 1,200+ orders</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why Coffee Deluxe</span>
+          <h2>Your café, without the queue</h2>
+          <p class="muted">A kiosk that takes the order and then gets out of the way.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Order in a tap</h3>
+            <p class="muted">A clear touch-friendly menu means you go from craving to checkout in under a minute.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🌱</div>
+            <h3>Freshly roasted</h3>
+            <p class="muted">Beans are roasted weekly and ground for every cup, so each one tastes the way it should.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">📦</div>
+            <h3>Live stock</h3>
+            <p class="muted">The menu only shows what's in stock, so you'll never order something that's sold out.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🧾</div>
+            <h3>Order history</h3>
+            <p class="muted">Sign in to see past orders and reorder your favourite in one tap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED MENU ================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Customer favourites</span>
+          <h2>Popular right now</h2>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <span class="tag">Bestseller</span>
+              <img src="images/coffee-cup.png" alt="Double espresso">
+            </div>
+            <div class="product-body">
+              <h3>Double Espresso</h3>
+              <p>Two rich, velvety shots with golden crema. Small and strong.</p>
+              <div class="product-foot">
+                <span class="price">R 28.00</span>
+                <a href="menu.html" class="add-btn">Order</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media tone-2" role="img" aria-label="Caramel latte">
+              <span class="tag tag-new">New</span>🥛
+            </div>
+            <div class="product-body">
+              <h3>Caramel Latte</h3>
+              <p>Smooth espresso, steamed milk and house-made salted caramel.</p>
+              <div class="product-foot">
+                <span class="price">R 42.00</span>
+                <a href="menu.html" class="add-btn">Order</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media tone-4" role="img" aria-label="Butter croissant">🥐</div>
+            <div class="product-body">
+              <h3>Butter Croissant</h3>
+              <p>Flaky, golden and baked fresh every morning.</p>
+              <div class="product-foot">
+                <span class="price">R 30.00</span>
+                <a href="menu.html" class="add-btn">Order</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="center">
+          <a href="menu.html" class="btn btn-dark">See the Full Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="section dark-band">
+      <div class="container stats">
+        <div class="stat"><strong>45s</strong><span>Average order time</span></div>
+        <div class="stat"><strong>12+</strong><span>Drinks &amp; snacks</span></div>
+        <div class="stat"><strong>1.2k</strong><span>Cups served</span></div>
+        <div class="stat"><strong>0</strong><span>Queues</span></div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Kind words</span>
+          <h2>What our regulars say</h2>
+        </div>
+
+        <div class="quotes">
+          <blockquote class="quote">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"I order on the way in and my flat white is ready by the time I reach the counter."</p>
+            <footer>Thandi M.</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"The menu is simple and the caramel latte is dangerously good."</p>
+            <footer>James K.</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Quickest coffee on campus. Seeing my past orders saves me every morning."</p>
+            <footer>Aisha P.</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Ready for your next cup?</h2>
+          <p>Pick a drink, add a snack, and skip the line.</p>
+          <a href="menu.html" class="btn btn-dark">Order Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">☕ Coffee <span>Deluxe</span></a>
+          <p style="margin-top: 1rem; max-width: 32ch;">A self-service coffee kiosk for fresh coffee and snacks, ordered in seconds.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li>Mon–Fri · 07:00–17:00</li>
+            <li>Sat · 08:00–13:00</li>
+            <li>Sun · Closed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Coffee Deluxe · Built with HTML &amp; CSS
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

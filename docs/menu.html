@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Coffee Deluxe</title>
+  <meta name="description" content="Browse the Coffee Deluxe menu: hot coffee, iced drinks and fresh snacks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="index.html" class="logo">☕ Coffee <span>Deluxe</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" aria-current="page">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Our menu</span>
+        <h1>Made fresh, every cup</h1>
+        <p>Pick a category, add what you fancy, and check out when you're ready.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- Filter state lives in these radio buttons (CSS-only filtering) -->
+        <input type="radio" name="filter" id="f-all" class="filter-input" checked>
+        <input type="radio" name="filter" id="f-hot" class="filter-input">
+        <input type="radio" name="filter" id="f-cold" class="filter-input">
+        <input type="radio" name="filter" id="f-snack" class="filter-input">
+
+        <div class="filters" role="group" aria-label="Filter menu">
+          <label for="f-all">All</label>
+          <label for="f-hot">☕ Hot Drinks</label>
+          <label for="f-cold">🧊 Cold Drinks</label>
+          <label for="f-snack">🥐 Snacks</label>
+        </div>
+
+        <div class="product-grid">
+          <!-- HOT -->
+          <article class="product-card" data-cat="hot">
+            <div class="product-media">
+              <span class="tag">Bestseller</span>
+              <img src="images/coffee-cup.png" alt="Double espresso in a glass mug">
+            </div>
+            <div class="product-body">
+              <h3>Double Espresso</h3>
+              <p>Two rich, velvety shots with golden crema.</p>
+              <div class="product-foot">
+                <span class="price">R 28.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="hot">
+            <div class="product-media tone-1" role="img" aria-label="Cappuccino">☕</div>
+            <div class="product-body">
+              <h3>Cappuccino</h3>
+              <p>Espresso topped with equal parts steamed milk and thick foam.</p>
+              <div class="product-foot">
+                <span class="price">R 36.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="hot">
+            <div class="product-media tone-2" role="img" aria-label="Caramel latte">
+              <span class="tag tag-new">New</span>🥛
+            </div>
+            <div class="product-body">
+              <h3>Caramel Latte</h3>
+              <p>Smooth espresso, steamed milk and house-made salted caramel.</p>
+              <div class="product-foot">
+                <span class="price">R 42.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="hot">
+            <div class="product-media tone-5" role="img" aria-label="Hot chocolate">🍫</div>
+            <div class="product-body">
+              <h3>Hot Chocolate</h3>
+              <p>Real Belgian chocolate melted into creamy steamed milk.</p>
+              <div class="product-foot">
+                <span class="price">R 38.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="hot">
+            <div class="product-media tone-3" role="img" aria-label="Rooibos tea">🍵</div>
+            <div class="product-body">
+              <h3>Rooibos Tea</h3>
+              <p>Naturally caffeine-free red bush tea, with honey on request.</p>
+              <div class="product-foot">
+                <span class="price">R 24.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- COLD -->
+          <article class="product-card" data-cat="cold">
+            <div class="product-media tone-1" role="img" aria-label="Iced latte">🧋</div>
+            <div class="product-body">
+              <h3>Iced Latte</h3>
+              <p>Chilled espresso and cold milk poured over ice.</p>
+              <div class="product-foot">
+                <span class="price">R 40.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="cold">
+            <div class="product-media tone-3" role="img" aria-label="Cold brew">
+              <span class="tag tag-new">New</span>🧊
+            </div>
+            <div class="product-body">
+              <h3>Cold Brew</h3>
+              <p>Steeped for 18 hours for a smooth, low-acid kick.</p>
+              <div class="product-foot">
+                <span class="price">R 44.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="cold">
+            <div class="product-media tone-4" role="img" aria-label="Mocha frappé">🥤</div>
+            <div class="product-body">
+              <h3>Mocha Frappé</h3>
+              <p>Blended coffee, chocolate and ice, finished with whipped cream.</p>
+              <div class="product-foot">
+                <span class="price">R 48.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SNACKS -->
+          <article class="product-card" data-cat="snack">
+            <div class="product-media tone-4" role="img" aria-label="Butter croissant">🥐</div>
+            <div class="product-body">
+              <h3>Butter Croissant</h3>
+              <p>Flaky, golden and baked fresh every morning.</p>
+              <div class="product-foot">
+                <span class="price">R 30.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="snack">
+            <div class="product-media tone-2" role="img" aria-label="Blueberry muffin">🧁</div>
+            <div class="product-body">
+              <h3>Blueberry Muffin</h3>
+              <p>Soft and moist, packed with juicy blueberries.</p>
+              <div class="product-foot">
+                <span class="price">R 26.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="snack">
+            <div class="product-media tone-5" role="img" aria-label="Chocolate chip cookie">🍪</div>
+            <div class="product-body">
+              <h3>Choc-Chip Cookie</h3>
+              <p>Chewy in the middle, crisp at the edges.</p>
+              <div class="product-foot">
+                <span class="price">R 18.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-cat="snack">
+            <div class="product-media tone-1" role="img" aria-label="Toasted sandwich">🥪</div>
+            <div class="product-body">
+              <h3>Cheese Toastie</h3>
+              <p>Cheddar and mozzarella, toasted on sourdough.</p>
+              <div class="product-foot">
+                <span class="price">R 45.00</span>
+                <a href="#cart" class="add-btn">Add to Cart</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CART BUTTON ================= -->
+  <a href="#cart" class="cart-fab">🛒 Cart <span class="cart-count">3</span></a>
+
+  <!-- ================= CART DRAWER (opens with :target) ================= -->
+  <div id="cart" class="cart-overlay">
+    <a href="#" class="cart-close-bg" aria-label="Close cart"></a>
+    <aside class="cart-drawer" aria-label="Your cart">
+      <div class="cart-head">
+        <h2>🛒 Your Cart</h2>
+        <a href="#" class="close-x" aria-label="Close cart">&times;</a>
+      </div>
+
+      <ul class="cart-items">
+        <li class="cart-item">
+          <div class="cart-thumb">☕</div>
+          <div class="cart-info">
+            <strong>Double Espresso</strong>
+            <span>R 28.00</span>
+          </div>
+          <div class="qty"><b>−</b>1<b>+</b></div>
+        </li>
+        <li class="cart-item">
+          <div class="cart-thumb">🥛</div>
+          <div class="cart-info">
+            <strong>Caramel Latte</strong>
+            <span>R 42.00</span>
+          </div>
+          <div class="qty"><b>−</b>1<b>+</b></div>
+        </li>
+        <li class="cart-item">
+          <div class="cart-thumb">🥐</div>
+          <div class="cart-info">
+            <strong>Butter Croissant</strong>
+            <span>R 30.00</span>
+          </div>
+          <div class="qty"><b>−</b>1<b>+</b></div>
+        </li>
+      </ul>
+
+      <div class="cart-total">
+        <span>Total</span>
+        <strong>R 100.00</strong>
+      </div>
+      <a href="contact.html" class="btn btn-primary">Checkout</a>
+      <p class="cart-note">Demo cart. The live kiosk handles real orders.</p>
+    </aside>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">☕ Coffee <span>Deluxe</span></a>
+          <p style="margin-top: 1rem; max-width: 32ch;">A self-service coffee kiosk for fresh coffee and snacks, ordered in seconds.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li>Mon–Fri · 07:00–17:00</li>
+            <li>Sat · 08:00–13:00</li>
+            <li>Sun · Closed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Coffee Deluxe · Built with HTML &amp; CSS
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

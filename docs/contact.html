@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Coffee Deluxe</title>
+  <meta name="description" content="Get in touch with Coffee Deluxe: opening hours, location and a contact form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="index.html" class="logo">☕ Coffee <span>Deluxe</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Contact</span>
+        <h1>Let's talk coffee</h1>
+        <p>Questions, feedback or catering orders? Send us a message.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <!-- INFO -->
+        <aside class="info-card">
+          <h2>Find us</h2>
+          <ul class="info-list">
+            <li>
+              <span class="ico" aria-hidden="true">📍</span>
+              <div><strong>Location</strong>Main campus foyer, next to the library</div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true">📞</span>
+              <div><strong>Phone</strong>000 000 0000</div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true">✉️</span>
+              <div><strong>Email</strong>hello@coffeedeluxe.example</div>
+            </li>
+          </ul>
+
+          <h3 style="margin-top: 1rem;">Opening hours</h3>
+          <table class="hours">
+            <tr><td>Monday – Friday</td><td>07:00 – 17:00</td></tr>
+            <tr><td>Saturday</td><td>08:00 – 13:00</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </aside>
+
+        <!-- FORM -->
+        <div class="form-card">
+          <h2>Send a message</h2>
+          <p class="muted">We usually reply within one working day.</p>
+
+          <form action="#" method="post">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required minlength="2">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic">
+                <option>General question</option>
+                <option>Feedback</option>
+                <option>Catering order</option>
+                <option>Kiosk problem</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-dark">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">☕ Coffee <span>Deluxe</span></a>
+          <p style="margin-top: 1rem; max-width: 32ch;">A self-service coffee kiosk for fresh coffee and snacks, ordered in seconds.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li>Mon–Fri · 07:00–17:00</li>
+            <li>Sat · 08:00–13:00</li>
+            <li>Sun · Closed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Coffee Deluxe · Built with HTML &amp; CSS
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
